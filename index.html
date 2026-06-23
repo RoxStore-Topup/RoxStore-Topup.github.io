@@ -1,0 +1,503 @@
+# RoxStore-Topup.github.io
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Up Robux Gamepass - Dark Gold Edition</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: '-apple-system', BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: radial-gradient(circle at center, #16161e 0%, #0b0b0f 100%);
+            color: #f4f4f7;
+            display: flex;
+            justify-content: center;
+            align-content: center;
+            padding: 50px 15px;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* DEKORASI ITEM DI SUDUT LAYAR */
+        body::before {
+            content: "";
+            position: fixed;
+            top: -50px;
+            left: -50px;
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+            border: 1px dashed rgba(212, 175, 55, 0.3);
+            transform: rotate(45deg);
+            pointer-events: none;
+        }
+        body::after {
+            content: "";
+            position: fixed;
+            bottom: -60px;
+            right: -60px;
+            width: 220px;
+            height: 220px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, transparent 70%);
+            border: 2px solid rgba(212, 175, 55, 0.2);
+            border-radius: 40px;
+            transform: rotate(15deg);
+            pointer-events: none;
+        }
+
+        .container {
+            background: #121218;
+            max-width: 450px;
+            width: 100%;
+            padding: 35px 30px;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7), 0 0 20px rgba(212, 175, 55, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* WATERMARK EMAS */
+        .container::before {
+            content: "RoxStore Official";
+            position: absolute;
+            top: 55%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-15deg);
+            font-size: 44px;
+            font-weight: 800;
+            color: rgba(212, 175, 55, 0.045);
+            white-space: nowrap;
+            letter-spacing: 1px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .form-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #d4af37;
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+        }
+        .form-group {
+            margin-bottom: 22px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 13px;
+            color: #a1a4b8;
+            letter-spacing: 0.5px;
+        }
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            background-color: #1a1a24;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+        input:focus {
+            border-color: #d4af37; 
+            background-color: #1f1f2a;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+        }
+        
+        /* PILIHAN METODE */
+        .method-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            background-color: #161620;
+            padding: 6px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .method-btn {
+            flex: 1;
+            padding: 11px;
+            background-color: transparent;
+            border: none;
+            color: #7d8299;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.2s ease;
+        }
+        .method-btn.active {
+            background-color: #1a1a24;
+            color: #d4af37;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        /* GRID PILIHAN ROBUX */
+        .robux-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .grid-item {
+            background-color: #1a1a24;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 12px 5px;
+            text-align: center;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            color: #f4f4f7;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .grid-item span {
+            display: block;
+            font-size: 11px;
+            color: #7d8299;
+            font-weight: 400;
+            margin-top: 2px;
+        }
+        .grid-item:hover {
+            border-color: rgba(212, 175, 55, 0.5);
+            background-color: #1f1f2a;
+        }
+        .grid-item.active {
+            background-color: #1f1f2a;
+            border-color: #d4af37;
+            color: #d4af37;
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.15);
+        }
+        .grid-item.active span {
+            color: rgba(212, 175, 55, 0.8);
+        }
+
+        /* ESTIMASI BOX */
+        .price-box {
+            background: linear-gradient(135deg, #0d0d12, #14141d);
+            padding: 22px;
+            border-radius: 16px;
+            margin-top: 25px;
+            color: #ffffff;
+            border-left: 4px solid #d4af37;
+            box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.5);
+        }
+        .price-box p {
+            font-size: 11px;
+            color: #7d8299;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .price-box .total-harga {
+            font-size: 32px;
+            font-weight: 700;
+            color: #d4af37; 
+            margin-top: 4px;
+            text-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
+        }
+        .price-box .sub-info {
+            font-size: 13px;
+            color: #a1a4b8;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+        
+        /* TOMBOL WHATSAPP */
+        .btn-order {
+            width: 100%;
+            background: linear-gradient(135deg, #d4af37, #aa841c);
+            color: #0b0b0f;
+            border: none;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 14px;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.2);
+        }
+        .btn-order:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+        }
+        .btn-order:active {
+            transform: translateY(0);
+        }
+        .error-text {
+            color: #e63946;
+            font-size: 12px;
+            margin-top: 6px;
+            display: none;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="form-content">
+        <h2>RoxStore Top Up</h2>
+        
+        <!-- Input Username -->
+        <div class="form-group">
+            <label for="username">Username Roblox</label>
+            <input type="text" id="username" placeholder="Masukkan nama akun Anda" required>
+        </div>
+
+        <!-- Pilihan Tipe Input -->
+        <div class="form-group">
+            <label>Metode Pembelian</label>
+            <div class="method-selector">
+                <button class="method-btn active" id="btn-by-robux" onclick="setMetode('robux')">Jumlah Robux</button>
+                <button class="method-btn" id="btn-by-money" onclick="setMetode('money')">Jumlah Uang</button>
+            </div>
+        </div>
+
+        <!-- Kolom Input Dinamis (ROBUX) -->
+        <div class="form-group" id="group-robux">
+            <label>Pilih Nominal Robux</label>
+            <div class="robux-grid">
+                <div class="grid-item" onclick="pilihRobuxInstan(50, this)">50 <span>R$</span></div>
+                <div class="grid-item" onclick="pilihRobuxInstan(100, this)">100 <span>R$</span></div>
+                <div class="grid-item" onclick="pilihRobuxInstan(200, this)">200 <span>R$</span></div>
+                <div class="grid-item" onclick="pilihRobuxInstan(300, this)">300 <span>R$</span></div>
+                <div class="grid-item" onclick="pilihRobuxInstan(400, this)">400 <span>R$</span></div>
+                <div class="grid-item" onclick="pilihRobuxInstan(500, this)">500 <span>R$</span></div>
+                <div class="grid-item" onclick="pilihRobuxInstan(600, this)">600 <span>R$</span></div>
+                <div class="grid-item" onclick="pilihRobuxInstan(700, this)">700 <span>R$</span></div>
+                <div class="grid-item" onclick="pilihRobuxInstan(800, this)">800 <span>R$</span></div>
+                <div class="grid-item" onclick="pilihRobuxInstan(900, this)">900 <span>R$</span></div>
+                <div class="grid-item" onclick="pilihRobuxInstan(1000, this)">1.000 <span>R$</span></div>
+                <div class="grid-item" id="btn-custom" onclick="aktifkanCustomRobux(this)" style="font-size: 13px;">Jumlah Robux <span>Custom</span></div>
+            </div>
+
+            <!-- Input Manual Sesuai Kebutuhan -->
+            <div id="custom-robux-input-container" style="display: none; margin-top: 10px;">
+                <input type="number" id="robux-amount" placeholder="Masukkan jumlah Robux manual (Min 50)" min="50" max="500000" oninput="hitungBerdasarkanRobux()">
+                <div id="error-robux" class="error-text">Minimal pembelian adalah 50 Robux!</div>
+            </div>
+        </div>
+
+        <!-- Kolom Input Dinamis (UANG) -->
+        <div class="form-group" id="group-money" style="display: none;">
+            <label for="money-amount">Jumlah Uang yang Dimiliki (Rupiah)</label>
+            <input type="number" id="money-amount" placeholder="Contoh: 20000" oninput="hitungBerdasarkanUang()">
+            <div id="error-money" class="error-text">Minimal nominal uang adalah Rp 7.000!</div>
+        </div>
+
+        <!-- Kotak Informasi Biaya & Estimasi -->
+        <div class="price-box">
+            <p id="label-total">Total Yang Harus Dibayar</p>
+            <div class="total-harga" id="display-harga">Rp 0</div>
+            <div class="sub-info" id="display-info-robux">Mendapatkan: 0 Robux</div>
+        </div>
+
+        <button class="btn-order" onclick="kirimPesan()">Lanjutkan via WhatsApp</button>
+    </div>
+</div>
+
+<script>
+    const NOMOR_WHATSAPP = "6283157673701"; 
+    const HARGA_PER_ROBUX = 140; 
+    const MAX_ROBUX = 500000;    
+    const MAX_HARGA = MAX_ROBUX * HARGA_PER_ROBUX; 
+    
+    let metodeAktif = "robux"; 
+    let robuxTerpilih = 0;
+    let isCustomRobux = false;
+
+    function setMetode(metode) {
+        metodeAktif = metode;
+        
+        const btnRobux = document.getElementById("btn-by-robux");
+        const btnMoney = document.getElementById("btn-by-money");
+        const groupRobux = document.getElementById("group-robux");
+        const groupMoney = document.getElementById("group-money");
+        
+        // Reset form
+        document.getElementById("robux-amount").value = "";
+        document.getElementById("money-amount").value = "";
+        document.getElementById("error-robux").style.display = "none";
+        document.getElementById("error-money").style.display = "none";
+        document.getElementById("display-harga").innerText = "Rp 0";
+        document.getElementById("display-info-robux").innerText = "Mendapatkan: 0 Robux";
+        
+        // Reset Grid Pilihan
+        resetGridSelection();
+        document.getElementById("custom-robux-input-container").style.display = "none";
+        robuxTerpilih = 0;
+        isCustomRobux = false;
+
+        if (metode === 'robux') {
+            btnRobux.classList.add("active");
+            btnMoney.classList.remove("active");
+            groupRobux.style.display = "block";
+            groupMoney.style.display = "none";
+            document.getElementById("label-total").innerText = "Total Yang Harus Dibayar";
+        } else {
+            btnMoney.classList.add("active");
+            btnRobux.classList.remove("active");
+            groupMoney.style.display = "block";
+            groupRobux.style.display = "none";
+            document.getElementById("label-total").innerText = "Uang yang Anda Setorkan";
+        }
+    }
+
+    function resetGridSelection() {
+        const items = document.querySelectorAll(".grid-item");
+        items.forEach(item => item.classList.remove("active"));
+    }
+
+    function pilihRobuxInstan(jumlah, element) {
+        resetGridSelection();
+        element.classList.add("active");
+        document.getElementById("custom-robux-input-container").style.display = "none";
+        
+        isCustomRobux = false;
+        robuxTerpilih = jumlah;
+
+        const totalHarga = jumlah * HARGA_PER_ROBUX;
+        document.getElementById("display-harga").innerText = "Rp " + totalHarga.toLocaleString('id-ID');
+        document.getElementById("display-info-robux").innerText = "Mendapatkan: " + jumlah.toLocaleString('id-ID') + " Robux";
+    }
+
+    function aktifkanCustomRobux(element) {
+        resetGridSelection();
+        element.classList.add("active");
+        document.getElementById("custom-robux-input-container").style.display = "block";
+        document.getElementById("robux-amount").focus();
+        
+        isCustomRobux = true;
+        hitungBerdasarkanRobux();
+    }
+
+    function hitungBerdasarkanRobux() {
+        if (!isCustomRobux) return;
+
+        let inputField = document.getElementById("robux-amount");
+        const errorMsg = document.getElementById("error-robux");
+        const displayHarga = document.getElementById("display-harga");
+        const infoRobux = document.getElementById("display-info-robux");
+
+        if (inputField.value === "") {
+            displayHarga.innerText = "Rp 0";
+            infoRobux.innerText = "Mendapatkan: 0 Robux";
+            errorMsg.style.display = "none";
+            robuxTerpilih = 0;
+            return;
+        }
+
+        let jumlahRobux = parseInt(inputField.value);
+
+        if (jumlahRobux > MAX_ROBUX) {
+            jumlahRobux = MAX_ROBUX;
+            inputField.value = MAX_ROBUX;
+        }
+
+        if (jumlahRobux < 50) {
+            errorMsg.style.display = "block";
+            displayHarga.innerText = "Rp 0";
+            infoRobux.innerText = "Mendapatkan: 0 Robux";
+            robuxTerpilih = 0;
+        } else {
+            errorMsg.style.display = "none";
+            robuxTerpilih = jumlahRobux;
+            const totalHarga = jumlahRobux * HARGA_PER_ROBUX;
+            displayHarga.innerText = "Rp " + totalHarga.toLocaleString('id-ID');
+            infoRobux.innerText = "Mendapatkan: " + jumlahRobux.toLocaleString('id-ID') + " Robux";
+        }
+    }
+
+    function hitungBerdasarkanUang() {
+        let inputField = document.getElementById("money-amount");
+        const errorMsg = document.getElementById("error-money");
+        const displayHarga = document.getElementById("display-harga");
+        const infoRobux = document.getElementById("display-info-robux");
+
+        if (inputField.value === "") {
+            displayHarga.innerText = "Rp 0";
+            infoRobux.innerText = "Mendapatkan: 0 Robux";
+            errorMsg.style.display = "none";
+            return;
+        }
+
+        let jumlahUang = parseInt(inputField.value);
+        
+        if (jumlahUang > MAX_HARGA) {
+            jumlahUang = MAX_HARGA;
+            inputField.value = MAX_HARGA;
+        }
+
+        if (jumlahUang < 7000) {
+            errorMsg.style.display = "block";
+            displayHarga.innerText = "Rp 0";
+            infoRobux.innerText = "Mendapatkan: 0 Robux";
+        } else {
+            errorMsg.style.display = "none";
+            const estimasiRobux = Math.floor(jumlahUang / HARGA_PER_ROBUX);
+            displayHarga.innerText = "Rp " + jumlahUang.toLocaleString('id-ID');
+            infoRobux.innerText = "Mendapatkan: " + estimasiRobux.toLocaleString('id-ID') + " Robux";
+        }
+    }
+
+    function kirimPesan() {
+        const username = document.getElementById("username").value.trim();
+        let finalRobux = 0;
+        let finalHarga = 0;
+
+        if (username === "") {
+            alert("Silakan masukkan Username Roblox Anda!");
+            return;
+        }
+
+        if (metodeAktif === "robux") {
+            if (robuxTerpilih < 50) {
+                alert("Silakan pilih nominal atau masukkan jumlah Robux minimal 50!");
+                return;
+            }
+            finalRobux = robuxTerpilih;
+            finalHarga = finalRobux * HARGA_PER_ROBUX;
+        } else {
+            const inputMoney = document.getElementById("money-amount").value;
+            if (inputMoney === "" || parseInt(inputMoney) < 7000) {
+                alert("Silakan masukkan jumlah uang minimal Rp 7.000!");
+                return;
+            }
+            finalHarga = parseInt(inputMoney);
+            finalRobux = Math.floor(finalHarga / HARGA_PER_ROBUX);
+        }
+
+        const teksPesan = `Usn : ${username}%0A` +
+                          `Jumlah robux : ${finalRobux.toLocaleString('id-ID')}%0A` +
+                          `Harga : Rp ${finalHarga.toLocaleString('id-ID')}`;
+
+        window.location.href = `https://wa.me/${6283157673701}?text=${teksPesan}`;
+    }
+</script>
+
+</body>
+</html>
